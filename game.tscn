@@ -1,0 +1,365 @@
+[gd_scene format=3 uid="uid://0733dgt0xtc0"]
+
+[ext_resource type="Script" uid="uid://dwugn8ddueayf" path="res://game.gd" id="1_game"]
+[ext_resource type="Script" uid="uid://dj47wv5jpwndd" path="res://sfx.gd" id="2_sfx"]
+[ext_resource type="Texture2D" uid="uid://dbwoxeedcq0ds" path="res://art/金币图标.png" id="6_coin_icon"]
+[ext_resource type="Texture2D" uid="uid://c445crn7hgifm" path="res://art/弹窗.png" id="8_settle"]
+[ext_resource type="Texture2D" uid="uid://i5sgwevw18sv" path="res://art/设置.png" id="9_settings"]
+[ext_resource type="Texture2D" uid="uid://bepdpfa7ppdbm" path="res://art/game over.png" id="10_title"]
+[ext_resource type="Texture2D" uid="uid://bxjkf8o8t0rsl" path="res://art/返回菜单.png" id="11_menu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q8o12"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.18, 0.16, 0.16, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.9, 0.46, 0.43, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Game" type="Control" unique_id=1470790709]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_game")
+metadata/_edit_horizontal_guides_ = [647.0, 1238.0]
+metadata/_edit_vertical_guides_ = [979.0]
+
+[node name="Background" type="AnimatedSprite2D" parent="." unique_id=1129438729]
+
+[node name="CharacterSprite" type="AnimatedSprite2D" parent="." unique_id=1294685095]
+position = Vector2(1441, 1232)
+sprite_frames = SubResource("SpriteFrames_q8o12")
+
+[node name="TicketBoard" type="AspectRatioContainer" parent="." unique_id=1964797616]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02
+anchor_top = 0.06
+anchor_right = 0.5
+anchor_bottom = 0.94
+ratio = 0.714535
+
+[node name="TicketImage" type="TextureRect" parent="TicketBoard" unique_id=1766743674]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="UI" type="VBoxContainer" parent="." unique_id=188512517]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.52
+anchor_top = 0.03
+anchor_right = 0.98
+anchor_bottom = 1.0
+offset_left = 60.600037
+offset_top = 153.8
+offset_right = -88.6001
+offset_bottom = -173.0
+theme_override_constants/separation = 14
+
+[node name="TopBar" type="VBoxContainer" parent="UI" unique_id=1326682702]
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="UI/TopBar" unique_id=1047656951]
+layout_mode = 2
+text = "Level 1"
+
+[node name="HpBar" type="ProgressBar" parent="UI/TopBar" unique_id=113567220]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+show_percentage = false
+
+[node name="HpText" type="Label" parent="UI/TopBar/HpBar" unique_id=113567221]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "HP 100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinRow" type="HBoxContainer" parent="UI/TopBar" unique_id=1483553447]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="UI/TopBar/CoinRow" unique_id=1255925546]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("6_coin_icon")
+expand_mode = 3
+stretch_mode = 6
+
+[node name="CoinValue" type="Label" parent="UI/TopBar/CoinRow" unique_id=1575514741]
+layout_mode = 2
+text = "0"
+
+[node name="GoalLabel" type="Label" parent="UI" unique_id=2107703811]
+layout_mode = 2
+text = "还有 0 个宝藏"
+autowrap_mode = 2
+
+[node name="VoidLabel" type="Label" parent="UI" unique_id=2107703899]
+visible = false
+layout_mode = 2
+text = "作废 0 个"
+autowrap_mode = 2
+
+[node name="MessageLabel" type="Label" parent="UI" unique_id=1369161322]
+layout_mode = 2
+text = "刮开卡片，命没了就结束，看你能攒多少金币！"
+autowrap_mode = 2
+
+[node name="NextButton" type="Button" parent="UI" unique_id=104322697]
+visible = false
+layout_mode = 2
+text = "进入下一关"
+
+[node name="MenuButton" type="TextureButton" parent="." unique_id=2013924766]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -230.0
+offset_top = 20.0
+offset_right = -130.0
+offset_bottom = 120.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset = Vector2(50, 50)
+texture_normal = ExtResource("11_menu")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="SettingsButton" type="TextureButton" parent="." unique_id=2013924765]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 120.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset = Vector2(50, 50)
+texture_normal = ExtResource("9_settings")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Sfx" type="Node" parent="." unique_id=1681328390]
+script = ExtResource("2_sfx")
+
+[node name="AlertBackdrop" type="ColorRect" parent="." unique_id=2002175910]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="AlertPanel" type="Control" parent="." unique_id=69956440]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -168.5
+offset_right = 250.0
+offset_bottom = 168.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AlertBackground" type="TextureRect" parent="AlertPanel" unique_id=-1170399406]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_settle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AlertContent" type="MarginContainer" parent="AlertPanel" unique_id=-170399406]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 52
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 51
+
+[node name="AlertVBox" type="VBoxContainer" parent="AlertPanel/AlertContent" unique_id=725039949]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="AlertTitle" type="Label" parent="AlertPanel/AlertContent/AlertVBox" unique_id=888695737]
+layout_mode = 2
+text = "注意：怪物开始变强！"
+horizontal_alignment = 1
+
+[node name="AlertBody" type="Label" parent="AlertPanel/AlertContent/AlertVBox" unique_id=1991424660]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="AlertButtonSpacer" type="Control" parent="AlertPanel/AlertContent/AlertVBox" unique_id=828489493]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AlertButton" type="Button" parent="AlertPanel/AlertContent/AlertVBox" unique_id=83461588]
+layout_mode = 2
+text = "知道了"
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=322209562]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SettlementPanel" type="Control" parent="." unique_id=2063761811]
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.1
+anchor_right = 0.5
+anchor_bottom = 0.1
+offset_left = -350.0
+offset_right = 350.0
+offset_bottom = 660.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettlementBg" type="TextureRect" parent="SettlementPanel" unique_id=1465611296]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_settle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleImage" type="TextureRect" parent="SettlementPanel" unique_id=174816908]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_right = 150.0
+offset_bottom = 169.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("10_title")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="SettlementContent" type="MarginContainer" parent="SettlementPanel" unique_id=766374094]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 70
+theme_override_constants/margin_top = 170
+theme_override_constants/margin_right = 70
+theme_override_constants/margin_bottom = 110
+
+[node name="SettlementVBox" type="VBoxContainer" parent="SettlementPanel/SettlementContent" unique_id=174816904]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="CoinLabel" type="Label" parent="SettlementPanel/SettlementContent/SettlementVBox" unique_id=1662544193]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="RewardLabel" type="Label" parent="SettlementPanel/SettlementContent/SettlementVBox" unique_id=2007495942]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="TotalLabel" type="Label" parent="SettlementPanel/SettlementContent/SettlementVBox" unique_id=78300674]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="RecordLabel" type="Label" parent="SettlementPanel/SettlementContent/SettlementVBox" unique_id=94380201]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="NamePrompt" type="Label" parent="SettlementPanel/SettlementContent/SettlementVBox" unique_id=174816905]
+visible = false
+layout_mode = 2
+text = "勇士，留下你的名字（输入后按Enter确认）"
+horizontal_alignment = 1
+
+[node name="NameInput" type="LineEdit" parent="SettlementPanel/SettlementContent/SettlementVBox" unique_id=174816906]
+visible = false
+layout_mode = 2
+placeholder_text = "输入名字"
+
+[node name="NameDisplay" type="Label" parent="SettlementPanel/SettlementContent/SettlementVBox" unique_id=174816907]
+visible = false
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="ButtonHBox" type="HBoxContainer" parent="SettlementPanel" unique_id=1225265360]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="AgainButton" type="Button" parent="SettlementPanel/ButtonHBox" unique_id=359511948]
+layout_mode = 2
+text = "再来一次"
+
+[node name="MenuButton" type="Button" parent="SettlementPanel/ButtonHBox" unique_id=1725126320]
+layout_mode = 2
+text = "返回菜单"
